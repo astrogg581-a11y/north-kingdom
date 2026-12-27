@@ -132,3 +132,14 @@ node tools/shot8.js          # writes /downloads/val_settlement.png, val_settlem
 - `scene_settlement.png`, `scene_raid.png` — the painted scenes for the new direction (9:16).
 - `concept_*.png` — the approved concept images (art direction is locked to these).
 - `mock_*.png` — the approved phone HUD mocks.
+
+## Graphics pass 2026-12-27 (storm weather)
+
+Published bundle now carries a storm-weather render pass, visuals only (gameplay, save keys and HUD untouched).
+
+- New painted skies `sky_storm` / `sky_storm_night` (generated from the approved sky plates, same style), storm grade + lightning flash.
+- `js/fx.js` (inlined after the View module): rain (3 depth layers + ground splashes), drifting fog banks, torch sprites with warm bloom, vertical reflections on the wet ground, sea pass (scrolling wave tile, depth tint, foam, sky reflection), vignette, adaptive quality governor (`window.__NK_DPR_CAP`, rain count, big reflections).
+- Ground: `tex_ground_wet.jpg` — normal map derived from the painted tile, directional + grazing-view lighting, puddle mask, baked offline (zero runtime cost).
+- All embedded assets re-encoded as WebP (bundle 14.3 MB -> 7.9 MB).
+- Source of this pass: `/workspace/build/src/*.js` + `/workspace/assemble.py` in the build environment; the published file is generated from the previous bundle, so re-extract scripts from `index.html` before editing.
+- Dev hooks: `?dev=village|night|raid`, `?bench=1` (frame cost probe).
